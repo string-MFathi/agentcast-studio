@@ -1,0 +1,28 @@
+{
+  "blueprint_id": "explainer_1080p",
+  "archetype": "explainer_1080p",
+  "channel": "Demo Explainer Studio",
+  "language": "en-US",
+  "format": "16:9_longform_plus_9x16_short",
+  "visual_benchmark": "clean_whiteboard_explainer",
+  "voice_chain": [
+    "en-US-AndrewMultilingualNeural",
+    "en-US-AndrewNeural",
+    "en-US-ChristopherNeural"
+  ],
+  "llm_chain": [
+    "gemini",
+    "freellmapi",
+    "ollama"
+  ],
+  "image_chain": [
+    "cloudflare_flux_whiteboard",
+    "procedural_ink_sketch"
+  ],
+  "critic_min_score": 84,
+  "guardrails": [
+    "Zero text/letters inside generated FLUX whiteboard drawings",
+    "Pure bright background — never add dark pillarbox sidebars",
+    "Lock narrator voice per episode across all scenes"
+  ]
+}

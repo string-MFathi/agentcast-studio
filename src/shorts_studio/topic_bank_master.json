@@ -1,0 +1,32 @@
+[
+  {
+    "source": "demo_template",
+    "title": "Why MVPs Fail Before Launch",
+    "hook": "Stop building 20 features before talking to 10 real users.",
+    "pillar": "shorts_studio",
+    "angle": "mistake",
+    "preferred_format": "video",
+    "base_score": 20,
+    "notes": "Sample topic entry — replace with your channel ideas."
+  },
+  {
+    "source": "demo_template",
+    "title": "AI Agents Need Human-in-the-Loop Gates",
+    "hook": "Autonomous workflows without approval gates are an outage waiting to happen.",
+    "pillar": "shorts_studio",
+    "angle": "architecture",
+    "preferred_format": "video",
+    "base_score": 19,
+    "notes": "Sample topic entry."
+  },
+  {
+    "source": "demo_template",
+    "title": "Cutting TTS API Costs by 80%",
+    "hook": "One batched synthesis call plus FFmpeg silence splitting beats per-line API loops.",
+    "pillar": "shorts_studio",
+    "angle": "engineering",
+    "preferred_format": "video",
+    "base_score": 18,
+    "notes": "Sample topic entry."
+  }
+]

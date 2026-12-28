@@ -1,0 +1,64 @@
+{
+  "blueprint_id": "newsroom_hitl_v2",
+  "version": "2.1.0",
+  "channel_name": "Demo Newsroom HITL",
+  "visual_identity": {
+    "theme": "Pitch-Green",
+    "bg_dark": "#051A13",
+    "emerald": "#10B981",
+    "gold": "#FFD166",
+    "accent_stripes": "#D90429"
+  },
+  "daily_deliverables": [
+    {
+      "id": "short_01",
+      "name": "Daily News Brief (Last 24 Hours)",
+      "hitl_required": true,
+      "ratio": "9:16"
+    },
+    {
+      "id": "short_02",
+      "name": "Top 5 Historical Moments (No Repeats)",
+      "hitl_required": false,
+      "ratio": "9:16"
+    },
+    {
+      "id": "short_03",
+      "name": "Community & Audience Pulse",
+      "hitl_required": false,
+      "ratio": "9:16"
+    },
+    {
+      "id": "short_04",
+      "name": "Quick Trivia & Quiz Short",
+      "hitl_required": false,
+      "ratio": "9:16"
+    },
+    {
+      "id": "longform",
+      "name": "Episode Promo Cut",
+      "hitl_required": false,
+      "ratio": "16:9"
+    },
+    {
+      "id": "short_05",
+      "name": "الشورت الترويجي للحلقة الكاملة",
+      "hitl_required": false,
+      "ratio": "9:16"
+    },
+    {
+      "id": "thumbnails",
+      "name": "ثمنيلات A/B + أغلفة الـ 5 شورتس (صور حقيقية)",
+      "hitl_required": false,
+      "ratio": "16:9+9:16"
+    }
+  ],
+  "quality_gates": {
+    "vision_min_confidence": 0.78,
+    "poison_source_on_wrong_person": true,
+    "dynamic_copyright_shield_1fps": true,
+    "master_resolution": "1920x1080",
+    "master_crf": 16,
+    "no_ai_faces_in_thumbnails": true
+  }
+}

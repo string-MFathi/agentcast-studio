@@ -1,0 +1,28 @@
+{
+  "blueprint_id": "shorts_studio",
+  "archetype": "shorts_studio",
+  "channel": "Demo Shorts Studio",
+  "language": "ar-EG",
+  "format": "9x16_vertical_short",
+  "visual_benchmark": "high_contrast_kinetic_cards",
+  "voice_chain": [
+    "gemini_batched_tts",
+    "ar-EG-ShakirNeural",
+    "local_offline_tts"
+  ],
+  "llm_chain": [
+    "gemini",
+    "mistral",
+    "groq",
+    "ollama"
+  ],
+  "image_chain": [
+    "procedural_motion_cards"
+  ],
+  "critic_min_score": 84,
+  "guardrails": [
+    "Synthesize all beats in 1 batched TTS call and split via FFmpeg silencedetect",
+    "Enforce BLOCKED_BRANDS regex check before render",
+    "Keep total runtime under 58 seconds with clear hook in first 3 seconds"
+  ]
+}

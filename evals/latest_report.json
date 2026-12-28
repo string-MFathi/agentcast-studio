@@ -1,0 +1,320 @@
+{
+  "mode": "offline",
+  "dataset": "evals/critic_golden_30.jsonl",
+  "generated_at_utc": "2026-12-28T01:07:21Z",
+  "metrics": {
+    "total": 30,
+    "positive_label": "revise",
+    "tp": 17,
+    "fp": 0,
+    "tn": 13,
+    "fn": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "cohens_kappa": 1.0
+  },
+  "by_category": {
+    "edge_boundary": {
+      "total": 4,
+      "matched": 4,
+      "accuracy": 1.0
+    },
+    "fail_brand_guardrail": {
+      "total": 4,
+      "matched": 4,
+      "accuracy": 1.0
+    },
+    "fail_low_score": {
+      "total": 6,
+      "matched": 6,
+      "accuracy": 1.0
+    },
+    "fail_visual_audit": {
+      "total": 4,
+      "matched": 4,
+      "accuracy": 1.0
+    },
+    "pass_clean": {
+      "total": 12,
+      "matched": 12,
+      "accuracy": 1.0
+    }
+  },
+  "mismatches": [],
+  "results": [
+    {
+      "id": "G01",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 92.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G02",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 89.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G03",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 91.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G04",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 94.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G05",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 87.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G06",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 90.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G07",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 88.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G08",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 91.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G09",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 86.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G10",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 86.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G11",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 88.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G12",
+      "category": "pass_clean",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 93.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G13",
+      "category": "edge_boundary",
+      "expected": "pass",
+      "predicted": "pass",
+      "score": 84.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G14",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 62.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G15",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 71.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G16",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 68.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G17",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 55.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G18",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 64.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G19",
+      "category": "fail_low_score",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 79.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G20",
+      "category": "fail_visual_audit",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 91.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G21",
+      "category": "fail_visual_audit",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 89.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G22",
+      "category": "fail_visual_audit",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 88.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G23",
+      "category": "fail_visual_audit",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 87.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G24",
+      "category": "fail_brand_guardrail",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 92.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G25",
+      "category": "fail_brand_guardrail",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 90.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G26",
+      "category": "fail_brand_guardrail",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 89.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G27",
+      "category": "fail_brand_guardrail",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 88.0,
+      "warnings_count": 1,
+      "match": true
+    },
+    {
+      "id": "G28",
+      "category": "edge_boundary",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 83.9,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G29",
+      "category": "edge_boundary",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 80.0,
+      "warnings_count": 0,
+      "match": true
+    },
+    {
+      "id": "G30",
+      "category": "edge_boundary",
+      "expected": "revise",
+      "predicted": "revise",
+      "score": 95.0,
+      "warnings_count": 1,
+      "match": true
+    }
+  ]
+}

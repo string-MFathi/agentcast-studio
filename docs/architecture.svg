@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" role="img" aria-label="AgentCast Studio System Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06121A"/>
+      <stop offset="100%" stop-color="#0B1F2C"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <style>
+      .title { font: 800 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .sub { font: 500 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .sec-lbl { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #7DD3FC; letter-spacing: 0.8px; }
+      .box-t { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F1F5F9; }
+      .box-s { font: 500 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .pill-t { font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6EE7B7; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="680" rx="18" fill="url(#bgGrad)"/>
+  <rect x="18" y="18" width="1084" height="644" rx="14" fill="none" stroke="#1E3A4C" stroke-width="1.5"/>
+
+  <text x="42" y="58" class="title">AgentCast Studio — Production Multi-Channel AI Media Architecture</text>
+  <text x="42" y="80" class="sub">Resilient Provider Gateway (LiteLLM + QuotaGuard) • LangGraph Checkpointing • Cost X-Ray Observability • Hardened FastAPI Control Plane</text>
+  <rect x="880" y="38" width="196" height="30" rx="15" fill="#062B26" stroke="#10B981" stroke-width="1.2"/>
+  <text x="978" y="57" text-anchor="middle" class="pill-t">v2.0.0 Open-Core • Docker + CI Ready</text>
+
+  <rect x="42" y="102" width="1036" height="84" rx="12" fill="#0A1A24" stroke="#1E4B63" stroke-width="1.3"/>
+  <text x="60" y="124" class="sec-lbl">1. EDGE ACCESS &amp; SECURITY LAYER (src/core/security.py)</text>
+  <rect x="60" y="136" width="225" height="38" rx="8" fill="#0F2634" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="172" y="159" text-anchor="middle" class="box-t">HMAC-SHA256 Session / API Key</text>
+  <rect x="305" y="136" width="235" height="38" rx="8" fill="#0F2634" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="422" y="159" text-anchor="middle" class="box-t">Sliding-Window Rate Limiter</text>
+  <rect x="560" y="136" width="245" height="38" rx="8" fill="#0F2634" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="682" y="159" text-anchor="middle" class="box-t">Path-Traversal Guard (Media)</text>
+  <rect x="825" y="136" width="235" height="38" rx="8" fill="#0F2634" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="942" y="159" text-anchor="middle" class="box-t">Strict CORS &amp; Security Headers</text>
+
+  <line x1="560" y1="186" x2="560" y2="212" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="42" y="216" width="1036" height="114" rx="12" fill="#0A1A24" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.3"/>
+  <text x="60" y="238" class="sec-lbl">2. FASTAPI CONTROL PLANE &amp; ARCHETYPE STUDIOS (src/control_plane • blueprints/)</text>
+
+  <rect x="60" y="250" width="315" height="66" rx="10" fill="#0D2622" stroke="#10B981" stroke-opacity="0.5"/>
+  <text x="76" y="274" class="box-t">Explainer 1080p Archetype</text>
+  <text x="76" y="295" class="box-s">Whiteboard Visuals • Critic Gate • 1080p + 9:16</text>
+
+  <rect x="398" y="250" width="315" height="66" rx="10" fill="#211A14" stroke="#F59E0B" stroke-opacity="0.55"/>
+  <text x="414" y="274" class="box-t">Shorts Studio Archetype</text>
+  <text x="414" y="295" class="box-s">1-Call Batched TTS • Guardrails • 9:16 Vertical</text>
+
+  <rect x="736" y="250" width="324" height="66" rx="10" fill="#0F2233" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="752" y="274" class="box-t">Unified Studio Bar &amp; Cost X-Ray</text>
+  <text x="752" y="295" class="box-s">/health • /api/system/cost-xray • /api/system/resilience</text>
+
+  <line x1="310" y1="330" x2="310" y2="356" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="810" y1="330" x2="810" y2="356" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="42" y="360" width="504" height="162" rx="12" fill="#0A1A24" stroke="#6366F1" stroke-opacity="0.6" stroke-width="1.3"/>
+  <text x="60" y="382" class="sec-lbl">3A. AGENTIC ORCHESTRATION &amp; SKILLS (src/core/)</text>
+  <rect x="60" y="396" width="225" height="50" rx="8" fill="#131D36" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="74" y="418" class="box-t">LangGraph Checkpointer</text>
+  <text x="74" y="436" class="box-s">Resumable step state &amp; HITL gates</text>
+  <rect x="301" y="396" width="227" height="50" rx="8" fill="#131D36" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="315" y="418" class="box-t">Critic Agent &amp; Guardrails</text>
+  <text x="315" y="436" class="box-s">5-axis anti-slop scoring (min 84)</text>
+  <rect x="60" y="458" width="225" height="50" rx="8" fill="#131D36" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="74" y="480" class="box-t">Episodic Memory &amp; Blueprints</text>
+  <text x="74" y="498" class="box-s">JSON channel rules + past learnings</text>
+  <rect x="301" y="458" width="227" height="50" rx="8" fill="#131D36" stroke="#818CF8" stroke-opacity="0.45"/>
+  <text x="315" y="480" class="box-t">Tool Recovery Wrapper</text>
+  <text x="315" y="498" class="box-s">Typed retries, backoff &amp; fallback</text>
+
+  <rect x="574" y="360" width="504" height="162" rx="12" fill="#0A1A24" stroke="#0EA5E9" stroke-opacity="0.65" stroke-width="1.3"/>
+  <text x="592" y="382" class="sec-lbl">3B. RESILIENT PROVIDER GATEWAY (LiteLLM + QuotaGuard + Cache)</text>
+  <rect x="592" y="396" width="468" height="34" rx="8" fill="#0D2535" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="606" y="418" class="box-s"><tspan fill="#38BDF8" font-weight="700">LLM Chain:</tspan> FreeLLMAPI → Gemini → Mistral → Groq → OpenRouter → Ollama</text>
+  <rect x="592" y="438" width="468" height="34" rx="8" fill="#0D2535" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="606" y="460" class="box-s"><tspan fill="#34D399" font-weight="700">TTS Chain:</tspan> Gemini Batched 1-Call (80% saved) → Edge-TTS → Piper / macOS</text>
+  <rect x="592" y="480" width="468" height="30" rx="8" fill="#0D2535" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="606" y="500" class="box-s"><tspan fill="#FBBF24" font-weight="700">Visuals:</tspan> Prompt-Hash Disk Cache → Cloudflare FLUX.1 → Procedural Graphic</text>
+
+  <line x1="310" y1="522" x2="310" y2="548" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="810" y1="522" x2="810" y2="548" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="42" y="552" width="1036" height="90" rx="12" fill="#0A1A24" stroke="#1E4B63" stroke-width="1.3"/>
+  <text x="60" y="574" class="sec-lbl">4. RENDER PIPELINE, PERSISTENCE &amp; OPERATIONS</text>
+  <rect x="60" y="586" width="315" height="42" rx="8" fill="#0E212E" stroke="#475569"/>
+  <text x="217" y="611" text-anchor="middle" class="box-t">PostgreSQL 16 + pgvector (Telemetry &amp; State)</text>
+  <rect x="398" y="586" width="315" height="42" rx="8" fill="#0E212E" stroke="#475569"/>
+  <text x="555" y="611" text-anchor="middle" class="box-t">FFmpeg Silence Split + 1080p / 9:16 Render</text>
+  <rect x="736" y="586" width="324" height="42" rx="8" fill="#0E212E" stroke="#475569"/>
+  <text x="898" y="611" text-anchor="middle" class="box-t">Docker Compose + Daily pg_dump + GitHub CI</text>
+</svg>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentCast Studio — Production Multi-Channel AI Media Pipeline (Interactive Demo)</title>
+  <style>
+    :root {
+      --bg: #050E14; --panel: #0B1B26; --panel-2: #0F2534;
+      --border: rgba(56, 189, 248, 0.22); --cyan: #38BDF8;
+      --emerald: #10B981; --amber: #F59E0B; --red: #EF4444;
+      --text: #F1F5F9; --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top center, #0C2636 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.55;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 24px;
+      background: rgba(5, 14, 20, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge.ok { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge.warn { background: rgba(245, 158, 11, 0.14); color: #FCD34D; border-color: rgba(245, 158, 11, 0.35); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, #0EA5E9, #10B981); color: #031914; border: none; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.08)); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-bottom: 24px; }
+    .hero h1 { margin: 8px 0 10px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.2; }
+    .hero p { margin: 0 0 18px; color: var(--muted); max-width: 820px; font-size: 15px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .kpi small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .kpi strong { font-size: 26px; color: var(--cyan); }
+    .kpi span { display: block; font-size: 12px; color: #6EE7B7; margin-top: 3px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, #0EA5E9, #0284C7); color: #FFFFFF; border-color: transparent; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 19px; }
+    .card p.lead { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .subcard { background: #07141D; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 16px; }
+    .subcard h3 { margin: 0 0 6px; font-size: 15px; color: #E2E8F0; }
+    .chain { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    .node { padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(148, 163, 184, 0.25); background: #0E2230; color: #E2E8F0; }
+    .node.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+    .node.down { border-color: var(--red); background: rgba(239, 68, 68, 0.16); color: #FCA5A5; text-decoration: line-through; }
+    .node.cached { border-color: var(--cyan); background: rgba(56, 189, 248, 0.18); color: #BAE6FD; }
+    pre.log { background: #040B10; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 10px; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #BAE6FD; overflow-x: auto; margin: 12px 0 0; line-height: 1.6; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.15); }
+    th { color: var(--muted); font-weight: 700; background: rgba(15, 23, 42, 0.55); }
+    .section { display: none; }
+    .section.active { display: block; }
+    img.arch { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    .footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(148,163,184,0.15); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>AgentCast Studio</span>
+      <span class="badge">Static Showcase Demo • Zero Live API Spend</span>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="https://github.com/string-MFathi" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn primary" href="#demo-tabs" onclick="switchTab('sim')">Try Failover Simulator</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge ok">Production AI Engineering System • v2.0.0 Open-Core</span>
+      <h1>Multi-Channel Autonomous AI Media Pipeline</h1>
+      <p>
+        AgentCast Studio orchestrates end-to-end research, scriptwriting, anti-slop critique, batched voice synthesis,
+        visual generation, and 1080p / 9:16 video rendering across English (<strong>Explainer 1080p</strong>) and Arabic
+        (<strong>Shorts Studio</strong>) channels — hardened with LiteLLM multi-provider failover, QuotaGuard, signed session auth,
+        Cost X-Ray telemetry, and one-command Docker deployment.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="badge">FastAPI + LangGraph</span>
+        <span class="badge">PostgreSQL 16 + pgvector</span>
+        <span class="badge">LiteLLM 6-Provider Failover</span>
+        <span class="badge">FFmpeg Silence-Split TTS</span>
+        <span class="badge ok">33/33 Offline Pytest Passing</span>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Verified Production Metrics">
+      <div class="kpi"><small>Batched TTS Quota Savings</small><strong style="color:var(--emerald);">80%</strong><span>5 beats synthesized in 1 Gemini TTS call + FFmpeg silence split</span></div>
+      <div class="kpi"><small>Recorded Production LLM Calls</small><strong>161</strong><span>~400.7K tokens logged in PostgreSQL telemetry</span></div>
+      <div class="kpi"><small>Critic Golden Eval (30 Cases)</small><strong style="color:var(--amber);">F1 1.00</strong><span>30/30 offline CI gate · Cohen's κ = 1.00</span></div>
+    </section>
+
+    <div class="tabs" id="demo-tabs">
+      <button class="tab active" data-tab="channels" onclick="switchTab('channels')">Channels &amp; Blueprints</button>
+      <button class="tab" data-tab="sim" onclick="switchTab('sim')">Live Failover &amp; QuotaGuard Simulator</button>
+      <button class="tab" data-tab="xray" onclick="switchTab('xray')">Cost X-Ray Telemetry</button>
+      <button class="tab" data-tab="proof" onclick="switchTab('proof')">Live Screenshots &amp; Real Renders</button>
+      <button class="tab" data-tab="arch" onclick="switchTab('arch')">System Architecture</button>
+    </div>
+
+    <section id="tab-channels" class="section active">
+      <div class="card">
+        <h2>Declarative Channel Blueprints (<code>blueprints/*.json</code>)</h2>
+        <p class="lead">Each channel runs from a version-controlled JSON blueprint defining its LLM chain, voice fallback chain, critic threshold, and brand guardrails.</p>
+        <div class="grid-2">
+                    <div class="subcard">
+            <span class="badge ok">Explainer 1080p • en-US • 16:9 + 9:16</span>
+            <h3>explainer_1080p</h3>
+            <p style="font-size:13px;color:var(--muted);">Long-form whiteboard &amp; visual explainers with companion 9:16 cuts. Enforces zero-text FLUX prompts, bright canvas padding, and locked narrator voice across scenes.</p>
+            <div style="font-size:12px;color:#BAE6FD;">Critic Gate: <strong>&ge; 84/100</strong> • Image Chain: <code>cloudflare_flux_whiteboard &rarr; procedural_ink_sketch</code></div>
+          </div>
+          <div class="subcard">
+            <span class="badge warn">Shorts Studio • Multi-Lang • 9:16 Vertical</span>
+            <h3>shorts_studio</h3>
+            <p style="font-size:13px;color:var(--muted);">High-contrast 9:16 vertical Shorts powered by 1-call batched TTS + FFmpeg <code>silencedetect</code> splitting, automated blocked-brand guardrails, and kinetic cards.</p>
+            <div style="font-size:12px;color:#BAE6FD;">Quota Impact: <strong>80% TTS reduction</strong> • Critic Gate: <strong>&ge; 84/100</strong></div>
+          </div>
+          <div class="subcard">
+            <span class="badge ok">Newsroom HITL • en-US • 16:9 + Shorts</span>
+            <h3>newsroom_hitl</h3>
+            <p style="font-size:13px;color:var(--muted);">Automated RSS newsroom backed by LangGraph <code>PostgresSaver</code> that pauses at an explicit <code>interrupt()</code> human approval gate before rendering.</p>
+            <div style="font-size:12px;color:#BAE6FD;">Orchestration: <strong>HITL Command(resume=...)</strong> • Critic Gate: <strong>&ge; 84/100</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sim" class="section">
+      <div class="card">
+        <h2>Interactive Provider Resilience &amp; QuotaGuard Simulator</h2>
+        <p class="lead">Mirrors the exact decision flow implemented in <code>src/core/provider_gateway.py</code> and <code>src/core/quota_guard.py</code>.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn" onclick="runSim('normal')">1. Normal Run (Gemini Primary)</button>
+          <button class="btn" onclick="runSim('429')">2. Simulate Gemini 429 RPD Outage</button>
+          <button class="btn" onclick="runSim('cache')">3. Repeat Prompt (Disk Cache Hit)</button>
+          <button class="btn" onclick="runSim('all_cloud_down')">4. All Cloud Down &rarr; Local Ollama</button>
+        </div>
+        <div class="chain" id="simChain">
+          <div class="node" id="n-freellmapi">FreeLLMAPI</div><span>&rarr;</span>
+          <div class="node active" id="n-gemini">Gemini Flash-Lite</div><span>&rarr;</span>
+          <div class="node" id="n-mistral">Mistral</div><span>&rarr;</span>
+          <div class="node" id="n-groq">Groq</div><span>&rarr;</span>
+          <div class="node" id="n-openrouter">OpenRouter</div><span>&rarr;</span>
+          <div class="node" id="n-ollama">Ollama (Local)</div>
+        </div>
+        <pre class="log" id="simLog">[Ready] Select a resilience scenario above to inspect QuotaGuard &amp; LiteLLM routing.</pre>
+      </div>
+    </section>
+
+    <section id="tab-xray" class="section">
+      <div class="card">
+        <h2>Cost X-Ray &amp; Episode Observability Snapshot</h2>
+        <p class="lead">Sample output from <code>GET /api/system/cost-xray</code> backed by PostgreSQL <code>llm_telemetry</code> and <code>episode_production_metrics</code>.</p>
+        <table>
+          <thead><tr><th>Provider / Model</th><th>Calls</th><th>Total Tokens</th><th>Estimated Cost (USD)</th><th>Avg Latency</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Gemini/gemini-flash-lite-latest</strong></td><td>146</td><td>372,866</td><td>$0.00008</td><td>25.1s</td></tr>
+            <tr><td><strong>Gemini/gemini-3-flash-preview</strong></td><td>10</td><td>20,645</td><td>$0.00000</td><td>98.7s</td></tr>
+            <tr><td><strong>Cloudflare FLUX.1-schnell (Cached)</strong></td><td>Guard: 250/day</td><td>Prompt-Hash Disk Cache</td><td>Free Tier</td><td>~4.2s (0s hit)</td></tr>
+            <tr><td><strong>Gemini Batched TTS + FFmpeg Split</strong></td><td>1 call / Short</td><td>Replaces 5 calls/Short</td><td>80% Quota Saved</td><td>~6.5s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <section id="tab-proof" class="section">
+      <div class="card">
+        <h2>Real Production Command Center Captures &amp; Rendered Video Proof</h2>
+        <p class="lead">Captured directly from the live FastAPI + LangGraph + PostgreSQL Command Center (161 logged LLM calls (~400.7K tokens), 51 calls in last 24h, 58 published outputs, 936 MP4 artifacts on disk, 33/33 offline tests).</p>
+        <div style="margin-bottom:18px;">
+          <h3 style="margin:0 0 8px;font-size:15px;color:#7DD3FC;">1. AI Engineer Command Center (Overview &amp; Agent Fleet — EN)</h3>
+          <img src="./assets/02_command_center_en.png" alt="Command Center Overview" class="arch" />
+        </div>
+        <div style="margin-bottom:18px;">
+          <h3 style="margin:0 0 8px;font-size:15px;color:#6EE7B7;">2. Interactive Multi-Agent Topology &amp; 24h Activity Map</h3>
+          <img src="./assets/03_agent_topology_24h_en.png" alt="Interactive Agent Topology 24h" class="arch" />
+        </div>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="subcard"><h3>Cost X-Ray &amp; LiteLLM Gateway</h3><img src="./assets/04_cost_xray_gateway_en.png" alt="Cost X-Ray Gateway" class="arch" /></div>
+          <div class="subcard"><h3>HITL Reviews &amp; Verified pg_dump Backups</h3><img src="./assets/05_hitl_reviews_backups_en.png" alt="HITL and Backups" class="arch" /></div>
+          <div class="subcard"><h3>Explainer 1080p EN Workspace</h3><img src="./assets/06_explainer_workspace_en.png" alt="Explainer 1080p Workspace" class="arch" /></div>
+          <div class="subcard"><h3>Shorts Studio AR Workspace</h3><img src="./assets/07_shorts_workspace_en.png" alt="ShortsStudio Workspace" class="arch" /></div>
+          <div class="subcard"><h3>Newsroom HITL Media Workspace</h3><img src="./assets/08_newsroom_workspace_en.png" alt="Newsroom HITL Workspace" class="arch" /></div>
+          <div class="subcard"><h3>Signed HMAC Login Gate</h3><img src="./assets/01_login_gate.png" alt="Login Gate" class="arch" /></div>
+          <div class="subcard"><h3>⌘K Quick Command Palette</h3><img src="./assets/09_command_palette_en.png" alt="Command Palette" class="arch" /></div>
+          <div class="subcard"><h3>Native Arabic RTL Toggle (AR | EN)</h3><img src="./assets/10_bilingual_rtl_ar.png" alt="Arabic RTL Mode" class="arch" /></div>
+        </div>
+        <div class="subcard" style="text-align:center;">
+          <h3 style="margin-bottom:10px;">Real 1080p Rendered Output Preview (Explainer 1080p Episode)</h3>
+          <img src="./assets/demo_render_preview.gif" alt="Real Rendered Preview GIF" style="max-width:640px;width:100%;border-radius:10px;border:1px solid rgba(56,189,248,0.25);" />
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-arch" class="section">
+      <div class="card">
+        <h2>End-to-End System Architecture</h2>
+        <p class="lead">Zero leaked secrets, bounded daily provider quotas, resumable LangGraph checkpoints, and automated daily <code>pg_dump</code> backups.</p>
+        <img src="./architecture.svg" alt="AgentCast Studio System Architecture" class="arch" />
+      </div>
+    </section>
+
+    <footer class="footer">Built by <strong>Mohamed Fathi</strong> • AgentCast Studio v2.0.0 Open-Core • Static GitHub Pages Preview (Zero Live API Calls)</footer>
+  </main>
+
+  <script>
+    function switchTab(id) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+      document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + id));
+    }
+    function setNode(id, cls) {
+      const el = document.getElementById('n-' + id);
+      if (el) el.className = 'node' + (cls ? ' ' + cls : '');
+    }
+    function runSim(mode) {
+      ['freellmapi','gemini','mistral','groq','openrouter','ollama'].forEach(n => setNode(n, ''));
+      const log = document.getElementById('simLog');
+      if (mode === 'normal') {
+        setNode('freellmapi', 'down'); setNode('gemini', 'active');
+        log.textContent = "[00:00.01] FreeLLMAPI TCP probe (127.0.0.1:3001) failed in 0.6s -> fast failover\n[00:00.62] QuotaGuard.can_use('gemini') -> ok (14/1200)\n[00:02.18] LiteLLM -> Gemini/gemini-2.5-flash-lite HTTP 200 (cost=$0.000089)\n[00:02.19] Telemetry persisted to PostgreSQL + Disk Cache updated.";
+      } else if (mode === '429') {
+        setNode('freellmapi', 'down'); setNode('gemini', 'down'); setNode('mistral', 'active');
+        log.textContent = "[00:01.14] Gemini returned HTTP 429 RESOURCE_EXHAUSTED (RPD limit)\n[00:01.15] QuotaGuard.mark_exhausted('gemini', '429 RPD') -> future calls skip Gemini instantly\n[00:01.16] LiteLLM automatic failover -> Mistral/mistral-large-latest\n[00:03.05] Mistral HTTP 200 -> valid JSON parsed -> Worker stayed unblocked.";
+      } else if (mode === 'cache') {
+        setNode('gemini', 'cached');
+        log.textContent = "[00:00.00] Prompt SHA-256 hash matched output/.cache/llm/8a91f4c2e1...json\n[00:00.01] Returned cache(Gemini/gemini-2.5-flash-lite) | External API calls: 0 | Cost: $0.000000.";
+      } else if (mode === 'all_cloud_down') {
+        ['freellmapi','gemini','mistral','groq','openrouter'].forEach(n => setNode(n, 'down'));
+        setNode('ollama', 'active');
+        log.textContent = "[00:00.01] Cloud providers unavailable / quotas exhausted in QuotaGuard\n[00:00.62] LiteLLM routes to local Ollama (ollama/llama3.1:8b)\n[00:04.40] Local JSON completion succeeded (cost=$0.000000).";
+      }
+    }
+  </script>
+</body>
+</html>

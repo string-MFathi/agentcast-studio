@@ -1,0 +1,61 @@
+{
+  "playlist_title": "Computing & Science Pioneers (Demo Series)",
+  "order": "chronological_demo",
+  "legends": [
+    {
+      "ep": 1,
+      "day": 1,
+      "slug": "01_ada_lovelace",
+      "name_ar": "آدا لوفلايس",
+      "name_en": "Ada Lovelace",
+      "era": "1815-1852",
+      "position": "Mathematician",
+      "nickname": "First Programmer",
+      "status": "pending"
+    },
+    {
+      "ep": 2,
+      "day": 2,
+      "slug": "02_alan_turing",
+      "name_ar": "آلان تورينج",
+      "name_en": "Alan Turing",
+      "era": "1912-1954",
+      "position": "Computer Scientist",
+      "nickname": "Father of Theoretical CS",
+      "status": "pending"
+    },
+    {
+      "ep": 3,
+      "day": 3,
+      "slug": "03_grace_hopper",
+      "name_ar": "جريس هوبر",
+      "name_en": "Grace Hopper",
+      "era": "1906-1992",
+      "position": "Systems Pioneer",
+      "nickname": "Compiler Pioneer",
+      "status": "pending"
+    },
+    {
+      "ep": 4,
+      "day": 4,
+      "slug": "04_tim_berners_lee",
+      "name_ar": "تيم بيرنرز لي",
+      "name_en": "Tim Berners-Lee",
+      "era": "1955-Present",
+      "position": "Web Inventor",
+      "nickname": "Inventor of the WWW",
+      "status": "pending"
+    },
+    {
+      "ep": 5,
+      "day": 5,
+      "slug": "05_katherine_johnson",
+      "name_ar": "كاثرين جونسون",
+      "name_en": "Katherine Johnson",
+      "era": "1918-2020",
+      "position": "Orbital Mathematician",
+      "nickname": "NASA Trajectory Pioneer",
+      "status": "pending"
+    }
+  ]
+}

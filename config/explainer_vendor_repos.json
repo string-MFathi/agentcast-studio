@@ -1,0 +1,48 @@
+{
+  "repos": {
+    "nanothumbnail": {
+      "url": "https://github.com/yoanbernabeu/NanoThumbnail",
+      "role": "thumbnails_mcp"
+    },
+    "hyperframes": {
+      "url": "https://github.com/heygen-com/hyperframes",
+      "role": "what_if_video"
+    },
+    "remocn": {
+      "url": "https://github.com/Remocn/remocn",
+      "role": "motion_transitions"
+    },
+    "stickman-video-director": {
+      "url": "https://github.com/doorlessai/stickman-video-director",
+      "role": "drawn_simply_video"
+    },
+    "diagram-design": {
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "role": "brand_diagrams"
+    },
+    "vimax": {
+      "url": "https://github.com/HKUDS/ViMax",
+      "role": "strange_but_true_scenes"
+    },
+    "blender-skills": {
+      "url": "https://github.com/arjun988/blender-skills",
+      "role": "3d_hero_shots"
+    },
+    "voicestudio": {
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "role": "english_voice"
+    },
+    "rea-video": {
+      "url": "https://github.com/JuneYaooo/rea-video",
+      "role": "competitor_deconstructor"
+    },
+    "hallmark": {
+      "url": "https://github.com/nutlope/hallmark",
+      "role": "anti_ai_slop_critic"
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable",
+      "role": "design_reviewer"
+    }
+  }
+}

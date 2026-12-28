@@ -1,0 +1,80 @@
+{
+  "channel_id": "explainer",
+  "channel_name": "Demo Explainer Studio",
+  "tagline": "Complex ideas, drawn simply.",
+  "language": "en",
+  "version": "1.0.0",
+  "character_bible": {
+    "concept": "A friendly, curious minimalist mascot who asks everyday mind-bending questions and explains them visually.",
+    "consistent_font": "Plus Jakarta Sans / Space Grotesk",
+    "expressions": [
+      "curious_thinking",
+      "amazed_surprised",
+      "explaining_pointing",
+      "warm_inspired"
+    ],
+    "rule": "Keep the exact same mascot proportions, line weight, and typography across all 3 playlists; only swap background and accent tokens."
+  },
+  "playlists": {
+    "what_if": {
+      "display_name": "What If...?",
+      "inspired_by": "Kurzgesagt",
+      "competitor_url": "https://www.youtube.com/c/KurzgesagtDE",
+      "visual_style": "Flat vector geometric shapes, vibrant colors on dark background, smooth motion.",
+      "narrative_style": "Shocking opening question -> escalating consequences -> hopeful or reflective ending.",
+      "thumbnail_style": "One giant central subject, minimal text (2-3 words max).",
+      "background_hex": "#1E1442",
+      "accent_hex": "#FF7A3D",
+      "pilot_episode_title": "What if the internet vanished for a week?",
+      "primary_engines": [
+        "hyperframes",
+        "remocn",
+        "diagram-design"
+      ]
+    },
+    "drawn_simply": {
+      "display_name": "Drawn Simply",
+      "inspired_by": "100SekundenPhysik",
+      "competitor_url": "https://www.youtube.com/user/100SekundenPhysik",
+      "visual_style": "Hand-drawn lines built step-by-step on warm cream paper.",
+      "narrative_style": "Direct, light, one core concept plus one relatable everyday example.",
+      "thumbnail_style": "Simple hand-drawn sketch with one clear crisp question.",
+      "background_hex": "#FFF6E5",
+      "accent_hex": "#FF7A3D",
+      "pilot_episode_title": "Why is the night sky dark?",
+      "primary_engines": [
+        "stickman-video-director",
+        "diagram-design"
+      ]
+    },
+    "strange_but_true": {
+      "display_name": "Strange but True",
+      "inspired_by": "Cinematic",
+      "competitor_url": "https://www.youtube.com/@example_cinematic_channel",
+      "visual_style": "Cinematic space/nature/3D visuals with dramatic lighting and mystery.",
+      "narrative_style": "Suspense and intrigue; open a fresh micro-question every minute.",
+      "thumbnail_style": "One uncanny, intriguing scene that triggers instant curiosity.",
+      "background_hex": "#071B2C",
+      "accent_hex": "#2EE6C5",
+      "pilot_episode_title": "Why can't you tickle yourself?",
+      "primary_engines": [
+        "vimax",
+        "blender-skills",
+        "ffmpeg-skill"
+      ]
+    }
+  },
+  "shared_services": {
+    "competitor_scout": "yt-dlp",
+    "video_deconstructor": "rea-video",
+    "voice_engine": "voicestudio",
+    "thumbnail_engines": [
+      "nanothumbnail",
+      "backstage"
+    ],
+    "visual_critics": [
+      "hallmark",
+      "impeccable"
+    ]
+  }
+}

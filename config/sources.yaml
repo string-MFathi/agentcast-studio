@@ -1,0 +1,24 @@
+channel:
+  name_ar: استوديو الأخبار التجريبي
+  name_en: Demo Newsroom HITL
+  playlist_title: Computing & Science Pioneers
+  primary_colors:
+    white: '#FFFFFF'
+    red: '#10B981'
+    dark: '#0F172A'
+  news_ready_hour_cairo: 23
+news_sources:
+  queries:
+  - AI engineering systems news today
+  - Open source developer tools releases
+  - Cloud infrastructure and LLM updates
+  priority_domains:
+  - news.ycombinator.com
+  - arstechnica.com
+  - techcrunch.com
+  - theverge.com
+reference_channel_source:
+  name: Example Reference Channel
+  channel_url: https://www.youtube.com/@example_channel
+  max_audio_chunks: 6
+  chunk_minutes: 10

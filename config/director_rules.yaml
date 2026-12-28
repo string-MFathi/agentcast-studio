@@ -1,0 +1,109 @@
+project:
+  name: "sea-youtube-ai-agent"
+  content_language: "en"
+  subtitle_languages: ["en", "ar", "es", "de"]
+  target_resolution: [1920, 1080]
+  target_fps: 30
+  duration_min_sec: 300
+  duration_max_sec: 480
+  ideal_duration_sec: 390
+
+brand_identity:
+  font_display: "config/fonts/BebasNeue-Regular.ttf"
+  font_black: "config/fonts/Montserrat-Black.ttf"
+  font_bold: "config/fonts/Montserrat-Bold.ttf"
+  accent_rgb: [56, 189, 248]
+  deep_navy_rgb: [9, 18, 30]
+
+hardware:
+  platform: "macos_intel_2015"
+  prefer_videotoolbox: true
+  video_bitrate: "16M"
+  cpu_threads: 4
+  photo_ken_burns_scale: 2880
+  quality_presets:
+    1080p:
+      width: 1920
+      height: 1080
+      bitrate: "16M"
+      crf: "17"
+    2k:
+      width: 2560
+      height: 1440
+      bitrate: "26M"
+      crf: "17"
+    4k:
+      width: 3840
+      height: 2160
+      bitrate: "38M"
+      crf: "16"
+
+structure_5_parts:
+  hook:
+    target_sec: 30
+    clip_pacing_min_sec: 2.5
+    clip_pacing_max_sec: 4.5
+    allow_music: false
+  intro:
+    target_sec: 25
+    card_duration_sec: 3.2
+  journey:
+    standard_cut_min_sec: 3.0
+    standard_cut_max_sec: 5.0
+    nature_breathing_max_sec: 8.0
+    nature_silence_min_sec: 5.0
+    nature_silence_max_sec: 10.0
+    use_live_hud_chapters: true
+    chapter_hud_sec: 3.4
+    min_chapters: 3
+    max_chapters: 5
+  educational:
+    enabled: true
+    exact_count: 1
+    target_min_sec: 60
+    target_max_sec: 90
+  outro:
+    target_sec: 30
+    include_single_cta: true
+    include_next_teaser: true
+
+editorial_style:
+  photos:
+    default_duration_sec: 4.0
+    ken_burns_zoom_factor: 1.08
+    add_ambient_sound_bridge: true
+
+audio_rules:
+  target_lufs: -14.0
+  true_peak_db: -1.0
+  j_cut_lead_sec: 0.45
+  music_source_policy: "YouTube Audio Library / Royalty-Free"
+  modes:
+    RAW_AMBIENT_ONLY:
+      music_volume_db: -99.0
+      fade_out_music_sec: 1.8
+      wind_highpass_hz: 65
+      ambient_energy_threshold: 0.42
+      allow_sfx: false
+    CINEMATIC_MUSIC_BED:
+      music_volume_db: -15.0
+      original_audio_db: -22.0
+      sync_cuts_to_beats: true
+    DIALOGUE_PRIORITY:
+      music_duck_db: -16.0
+      speech_boost_db: 2.5
+
+thumbnails:
+  count: 3
+  resolution: [1280, 720]
+  max_words: 3
+  reference_dir: "assets/captain_reference"
+  portraits_dir: "assets/captain_portraits"
+  mandatory_accessories: "wearing dark aviator maritime sunglasses and a classic navy-blue and white sea captain peaked cap with gold anchor insignia"
+  font_display: "config/fonts/BebasNeue-Regular.ttf"
+  font_black: "config/fonts/Montserrat-Black.ttf"
+  font_bold: "config/fonts/Montserrat-Bold.ttf"
+  critic_loop:
+    enabled: true
+    min_pass_score: 8.5
+    max_iterations: 3

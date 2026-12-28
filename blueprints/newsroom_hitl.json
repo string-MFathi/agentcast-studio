@@ -1,0 +1,28 @@
+{
+  "blueprint_id": "newsroom_hitl",
+  "archetype": "newsroom_hitl",
+  "channel": "Demo Newsroom HITL",
+  "language": "en-US",
+  "format": "16:9_daily_brief_plus_shorts",
+  "visual_benchmark": "broadcast_news_deck",
+  "rss_feeds": [
+    "https://hnrss.org/frontpage",
+    "https://feeds.arstechnica.com/arstechnica/technology-lab"
+  ],
+  "voice_chain": [
+    "en-US-AndrewNeural",
+    "local_offline_tts"
+  ],
+  "llm_chain": [
+    "gemini",
+    "mistral",
+    "groq",
+    "ollama"
+  ],
+  "critic_min_score": 84,
+  "guardrails": [
+    "Pause LangGraph at human_news_approval interrupt() before rendering",
+    "Require explicit operator selection via Command(resume=...)",
+    "Never publish unverified claims or single-source rumors"
+  ]
+}

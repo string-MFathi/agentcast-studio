@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.agentcast.studio.backup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/PATH/TO/agentcast-studio/scripts/backup_postgres.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/PATH/TO/agentcast-studio</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>3</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/PATH/TO/agentcast-studio/logs/pg_backup.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/PATH/TO/agentcast-studio/logs/pg_backup.err.log</string>
+</dict>
+</plist>

@@ -1,0 +1,74 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Heavy Media Inputs, Renders & Runtime Data
+input/
+output/
+data/
+*.mp4
+*.mov
+*.mkv
+*.m4v
+*.wav
+*.mp3
+*.aac
+
+# Downloaded Libraries & API Caches
+assets/music_library/
+assets/ambient_beds/
+assets/meme_pack/giphy_cache/
+assets/meme_pack/imgflip_cache/
+assets/meme_pack/memegen_cache/
+assets/captain_reference/
+assets/captain_portraits/
+assets/captain_personas/
+
+# External cloned toolkits for Explainer
+vendor/
+
+# --- Security & Local Secrets ---
+*credentials*.json
+*token*.json
+*.pem
+*.key
+# --- Generated Media, Caches & Backups ---
+backups/
+*.log
+# --- Python & Tooling ---
+*.pyc
+
+# Step 1 Scope Freeze hygiene rules
+.backups/
+logs/
+*.m4a
+*.sqlite3
+*.db
+
+# Exclude local macOS binaries & private anchor assets
+bin/ffmpeg
+bin/ffprobe
+assets/anchor/
+
+# Exclude scraped sports entity photos (copyright hygiene)
+assets/entity_images/
+
+# Showcase screenshots & demo GIF
+!docs/assets/
+!docs/assets/**
